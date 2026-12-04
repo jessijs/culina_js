@@ -440,6 +440,12 @@ PREPARE_PARTITIONS() {
     local EXTRACTED_FIRM_DIR="$1"
 
     echo -e "Preparing partitions. $STOCK_DEVICE"
+
+    # Note: this runs under sudo in the workflow. If STOCK_DEVICE is lost there,
+    # every donor partition (vendor, odm, vendor_dlkm...) is kept and rebuilt.
+    if [ -z "$STOCK_DEVICE" ]; then
+        echo -e "- Warning: STOCK_DEVICE is empty, keeping all donor partitions (vendor included)."
+    fi
 	
 	if [ ! -d "$EXTRACTED_FIRM_DIR" ]; then
         echo -e "- Directory not found: $EXTRACTED_FIRM_DIR"
